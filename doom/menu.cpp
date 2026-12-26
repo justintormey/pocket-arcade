@@ -1,4 +1,4 @@
-// The menu: Doom, Brickfall, and the game sent from the phone.
+// The menu: Doom, Brickfall, Sleigh Run, and the game sent from the phone.
 #include <Adafruit_GFX.h>
 #include <Fonts/FreeSansBold18pt7b.h>
 #include <Fonts/FreeSansBold12pt7b.h>
@@ -8,7 +8,7 @@
 namespace {
 enum { BACK, ROW, PICK, INK, SOFT, GOLD, WARN };
 const uint16_t pal[256] = {0x1026, 0x210B, 0xE8A3, 0xFFFF, 0xB5D9, 0xFE8C, 0x9004};
-const int W = 320, H = 172;
+const int W = 320, H = 172, ROWS = 4;
 GFXcanvas8 *c;
 int sel;
 uint32_t shown;
@@ -47,13 +47,13 @@ void draw() {
     return;
   }
   centered("Pocket Arcade", 28, GOLD, &FreeSansBold18pt7b);
-  const char *rows[] = {"Doom", "Brickfall", *menuRom() ? menuRom() : "Load a game from the phone"};
-  for (int i = 0; i < 3; i++) {
-    int y = 38 + i * 36;
+  const char *rows[] = {"Doom", "Brickfall", "Sleigh Run", *menuRom() ? menuRom() : "Load a game from the phone"};
+  for (int i = 0; i < ROWS; i++) {
+    int y = 36 + i * 29;
     const GFXfont *f = width(rows[i], &FreeSansBold12pt7b) < 264 ? &FreeSansBold12pt7b : &FreeSansBold9pt7b;
-    c->fillRoundRect(10, y, W - 20, 32, 8, i == sel ? PICK : ROW);
-    if (i == sel) c->fillTriangle(20, y + 8, 20, y + 24, 31, y + 16, INK);
-    text(rows[i], 42, y + (f == &FreeSansBold12pt7b ? 24 : 22), i == 2 && !*menuRom() ? SOFT : INK, f);
+    c->fillRoundRect(10, y, W - 20, 26, 8, i == sel ? PICK : ROW);
+    if (i == sel) c->fillTriangle(20, y + 5, 20, y + 21, 31, y + 13, INK);
+    text(rows[i], 42, y + (f == &FreeSansBold12pt7b ? 21 : 19), i == ROWS - 1 && !*menuRom() ? SOFT : INK, f);
   }
   char s[48];
   snprintf(s, sizeof s, "Wi-Fi: %s", AP_NAME);
@@ -77,8 +77,8 @@ bool start(uint32_t, char *err, int errLen) {
 bool frame(const Pad &pad, uint32_t, Frame *out) {
   if (*menuErr()) { if (pad.pressed) menuErrSeen(); }
   else {
-    if (pad.pressed & PAD_UP) sel = (sel + 2) % 3;
-    if (pad.pressed & (PAD_DOWN | PAD_SELECT)) sel = (sel + 1) % 3;
+    if (pad.pressed & PAD_UP) sel = (sel + ROWS - 1) % ROWS;
+    if (pad.pressed & (PAD_DOWN | PAD_SELECT)) sel = (sel + 1) % ROWS;
     if (pad.pressed & (PAD_A | PAD_START)) gameWant(G_DOOM + sel);
   }
   *out = {c->getBuffer(), W, H, W, pal};

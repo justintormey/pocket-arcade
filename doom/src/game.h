@@ -15,7 +15,7 @@ struct GameApi {
   void (*state)(GameState *);
   void (*stop)();
 };
-extern const GameApi bricksApi, gbApi, nesApi;
+extern const GameApi bricksApi, sleighApi, gbApi, nesApi;
 
 extern "C" {
 int host_kv_get(const char *key, int dflt);

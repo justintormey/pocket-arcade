@@ -17,13 +17,13 @@
 #include "menu.h"
 #include "rom.h"
 
-#define VERSION_STR "0.2.3"
+#define VERSION_STR "0.2.4"
 const int PIN_MOSI = 6, PIN_SCLK = 7, PIN_CS = 14, PIN_DC = 15, PIN_RST = 21, PIN_BL = 22, PIN_LED = 8, PIN_BOOT = 9;
 const int SCR_W = 320, SCR_H = 172, FB_W = 240, FB_H = 160;
 const int ROWS = 8, BUFS = 3;          // the picture goes out in strips of ROWS lines
 const unsigned WAD_BYTES = 4984789;
-const char *const GAME_NAMES[] = {"menu", "doom", "bricks", "gb"};
-const GameApi *GAMES[] = {&menuApi, nullptr, &bricksApi, &gbApi};    // Doom is not a loop, it has its own task. gb: the loaded game, NES too
+const char *const GAME_NAMES[] = {"menu", "doom", "bricks", "sleigh", "gb"};
+const GameApi *GAMES[] = {&menuApi, nullptr, &bricksApi, &sleighApi, &gbApi};    // Doom is not a loop, it has its own task. gb: the loaded game, NES too
 
 Adafruit_ST7789 tft(&SPI, PIN_CS, PIN_DC, PIN_RST);
 spi_device_handle_t lcd;

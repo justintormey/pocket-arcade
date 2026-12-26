@@ -40,5 +40,9 @@ run(60000); check(sockets.length == 1, 'a hidden page connected ' + (sockets.len
 hide(false); run(1000); check(sockets.length == 2 && last().sent[0] == '?', 'comes back when shown');
 hide(true); run(5); hide(false); run(3000); check(sockets.length == 3 && last().readyState == 1, 'a quick look away: ' + sockets.length);
 last().deaf = true; run(10000); check(sockets.length == 4 && last().readyState == 1, 'a silent board is called again: ' + sockets.length);
+const says = s => { Object.assign(state, {score: 0, best: 0}, s); run(2000); return ids.m.textContent; };
+check(says({game: 'sleigh', state: 'ready'}) == 'Press A to fly', 'Sleigh Run waits: ' + ids.m.textContent);
+check(says({state: 'play', score: 3, best: 9}) == 'Score 3  Best 9' && document.body.className == 'pad', 'Sleigh Run score: ' + ids.m.textContent);
+check(/data-g=sleigh>/.test(page), 'no Sleigh Run button');
 console.log(`page: ${checks} checks, ${fails} failed`);
 process.exit(fails ? 1 : 0);

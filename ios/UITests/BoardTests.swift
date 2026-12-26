@@ -47,11 +47,13 @@ final class BoardTests: XCTestCase {
             el("game.bricks").tap(); see("pad.dpad")
             mock("set?score=128400&best=128400&level=12&lines=104"); sleep(1); shot("\(way)-bricks")
             mock("set?state=over"); see("note"); shot("\(way)-bricks-over")
+            el("games").tap(); see("game.sleigh"); el("game.sleigh").tap(); see("note"); XCTAssertEqual(el("note").label, "Press A to fly")
+            mock("set?state=play&score=14&best=31"); see("number.best"); sleep(1); shot("\(way)-sleigh"); XCTAssertFalse(el("tilt").exists)
             el("games").tap(); see("game.gb"); el("game.gb").tap(); see("pad.a"); shot("\(way)-gb")
             el("games").tap(); see("game.doom"); el("game.doom").tap(); see("pad.stick"); shot("\(way)-doom")
             el("games").tap(); see("game.doom")
         }
-        XCTAssertTrue(log.contains("gbricks") && log.contains("ggb") && log.contains("gdoom") && log.contains("gmenu"))
+        XCTAssertTrue(log.contains("gbricks") && log.contains("gsleigh") && log.contains("ggb") && log.contains("gdoom") && log.contains("gmenu"))
     }
 
     func testButtonsSendTheirBits() {
@@ -130,8 +132,8 @@ final class BoardTests: XCTestCase {
 
     func testLoadGoodGame() {
         mock("rom?slow=1"); app.launch(); pick("Good Game"); see("loadProgress"); shot("loading")
-        let part = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH '%'")).firstMatch
-        XCTAssertTrue(part.exists && part.label != "100%" && part.label != "0%", "shows how far it is: \(part.label)"); print("PROGRESS \(part.label)")
+        let part = app.staticTexts.matching(NSPredicate(format: "label ENDSWITH '%' AND label != '0%' AND label != '100%'")).firstMatch
+        XCTAssertTrue(part.waitForExistence(timeout: 8), "shows how far it is")
         XCTAssertTrue(app.staticTexts["Almost ready"].waitForExistence(timeout: 20)); XCTAssertFalse(el("stopLoading").exists && el("stopLoading").isHittable, "too late to stop"); shot("almost-ready")
         see("pad.a", 25)
         XCTAssertEqual((mock("log") as? [[Any]])?.contains { $0[1] as? String == "POST /rom?name=Good%20Game 1048576" }, true)

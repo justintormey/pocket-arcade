@@ -3,7 +3,7 @@ import SwiftUI
 
 extension Color {
     static let backdrop = Color(red: 0.043, green: 0.122, blue: 0.145), panel = Color(red: 0.11, green: 0.24, blue: 0.27), rim = Color(red: 0.24, green: 0.45, blue: 0.47)
-    static let sun = Color(red: 1, green: 0.80, blue: 0.28), coral = Color(red: 1, green: 0.48, blue: 0.38), mint = Color(red: 0.55, green: 0.90, blue: 0.75)
+    static let sun = Color(red: 1, green: 0.80, blue: 0.28), coral = Color(red: 1, green: 0.48, blue: 0.38), mint = Color(red: 0.55, green: 0.90, blue: 0.75), sky = Color(red: 0.55, green: 0.82, blue: 1)
     static let ink = Color(red: 0.04, green: 0.12, blue: 0.14)
 }
 
@@ -97,6 +97,7 @@ struct HomeView: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 14)], spacing: 14) {
                     card("doom", "Doom", "Explore and fight", "flame.fill", .coral) { board.play("doom") }
                     card("bricks", "Brickfall", s.best > 0 ? "Best score \(s.best)" : "Fill the rows", "square.grid.3x3.bottomright.filled", .sun) { board.play("bricks") }
+                    card("sleigh", "Sleigh Run", "Fly past the candy canes", "snowflake", .sky) { board.play("sleigh") }
                     if !s.rom.isEmpty { card("gb", s.rom, "Your loaded game", "gamecontroller.fill", .mint) { board.play("gb") } }
                     card("load", s.rom.isEmpty ? "Load a game" : "Load another game", "Pick a Game Boy or NES file", "folder.fill", .white) { picking = true }
                 }

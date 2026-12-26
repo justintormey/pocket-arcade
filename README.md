@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/hero.png" alt="Pocket Arcade: the board's menu, Doom, Brickfall and a Game Boy game, next to the iPhone controller"></p>
+<p align="center"><img src="docs/hero.png" alt="Pocket Arcade: Doom, Brickfall, Sleigh Run and a Game Boy test game, next to the iPhone controller"></p>
 
 <h1 align="center">Pocket Arcade</h1>
 
@@ -16,12 +16,20 @@ It started as "I just got this tiny board, let's build something fun to show my 
 
 The board is a [Waveshare ESP32-C6-LCD-1.47](https://www.waveshare.com/wiki/ESP32-C6-LCD-1.47): one 160 MHz RISC-V core, a 1.47-inch screen, one usable button, and **512 KB of RAM with no expansion**. Pocket Arcade turns it into a console with a game menu, its own Wi-Fi network and a proper controller app.
 
+## See it run
+
+<p align="center"><img src="docs/doom.gif" width="640" alt="Doom on the board: picking up armor, fighting soldiers and an imp, and finding the shotgun"></p>
+<p align="center"><img src="docs/sleigh-run.gif" width="400" alt="Sleigh Run: Santa's sleigh flies between candy canes, collects presents and crashes on a new record"> <img src="docs/brickfall.gif" width="400" alt="Brickfall: colored pieces drop, fill rows and clear them"></p>
+
+<sub>Doom is its own built-in demo, copied off the real board over USB, which sends about 13 pictures a second; the screen itself shows 32 to 35. Sleigh Run and Brickfall are the same game code the board runs, recorded on a Mac with a script playing.</sub>
+
 ## What it plays
 
 | | |
 |---|---|
 | 🔥 **Doom** | Shareware Doom at 32 to 35 frames a second, filling the 320x172 screen. The levels and monsters are the original ones. |
 | 🧱 **Brickfall** | Our own falling-bricks game, with a next piece, a landing shadow and a saved best score. Play it with buttons, or **tilt your iPhone** to steer. |
+| 🎅 **Sleigh Run** | The bonus game, for Christmas. One button: fly Santa's sleigh between the candy canes and grab the presents. |
 | 🎮 **Game Boy** | Pick a `.gb` file on your phone and it flies over Wi-Fi onto the board. Up to 1 MB, and battery saves are kept. |
 | 🕹️ **NES** | Same trick with `.nes` files, on a 6502 and picture unit written from scratch for this chip. Cartridge types 0 to 4, battery saves too. |
 
@@ -29,7 +37,7 @@ The board holds one loaded game at a time and remembers it when the power goes o
 
 ## The controller
 
-<p align="center"><img src="docs/app.png" width="760" alt="The iPhone app: game list, Doom controls, and a D-pad with A and B"></p>
+<p align="center"><img src="docs/app.png" width="760" alt="The iPhone app: game list, Doom controls, and a D-pad with A and B for Brickfall"></p>
 
 The app joins the board's Wi-Fi, and the buttons change to suit the game: a stick, Fire, Open and Gun for Doom, a D-pad with A and B for the rest. If the phone goes away, the board lets go of every button within 5 seconds and pauses.
 
@@ -47,6 +55,7 @@ flowchart LR
   subgraph B["ESP32-C6: 512 KB RAM, 8 MB flash"]
     M["Menu"] --> D["Doom"]
     M --> F["Brickfall"]
+    M --> R["Sleigh Run"]
     M --> G["Game Boy"]
     M --> N["NES"]
   end
@@ -65,7 +74,7 @@ Buttons travel as short text messages on `ws://192.168.4.1/ws`:
 
 | Message | Meaning |
 |---|---|
-| `gdoom` `gbricks` `ggb` `gmenu` | Start a game, or go to the menu. `ggb` is the loaded game, Game Boy or NES |
+| `gdoom` `gbricks` `gsleigh` `ggb` `gmenu` | Start a game, or go to the menu. `ggb` is the loaded game, Game Boy or NES |
 | `b<hex>` | Pad buttons held now: 1 A, 2 B, 4 Select, 8 Start, 10 right, 20 left, 40 up, 80 down |
 | `m<hex>` | Doom buttons held now: 1 use, 2 fire, 4 and 8 step, 10 to 80 move and turn, 100 menu, 200 map |
 | `t<-100..100>`, `tx` | Tilt, or tilt off |
@@ -125,9 +134,9 @@ We haven't tried every game on those pages. Save the file to your iPhone, then t
 
 ## What to expect
 
-This is a holiday project at version 0.2.3, not a product.
+This is a holiday project at version 0.2.4, not a product.
 
-- **Tested:** all four kinds of game on the real board, driven over USB, plus the test suites below. A real iPhone joins the board's Wi-Fi and connects.
+- **Tested:** all five kinds of game on the real board, driven over USB, plus the test suites below. A real iPhone joins the board's Wi-Fi and connects.
 - **Not tested much yet:** long play, tilt and game loading from a real iPhone over Wi-Fi, and the BOOT button during a game. If the app gives up looking for the board, tap **Try again** or reopen it.
 - **No sound.** The board has no speaker.
 - **No Game Boy Color.** Games that also run on an original Game Boy are fine.
@@ -140,6 +149,7 @@ These run on a Mac, without the board. They make their own little test games.
 ```bash
 tests/board/run.sh    # menu, buttons, uploads and the web page's rules
 tests/bricks/run.sh   # Brickfall
+tests/sleigh/run.sh   # Sleigh Run
 tests/gb/run.sh       # Game Boy
 tests/nes/run.sh      # NES
 ```
@@ -159,7 +169,7 @@ tests/nes/run.sh      # NES
 
 ## Standing on shoulders
 
-Doom here is a chain of ports: [id Software](https://github.com/id-Software/DOOM) made it, [PrBoom](https://prboom.sourceforge.net/) improved it, [doomhack](https://github.com/doomhack/GBADoom) squeezed it into a Game Boy Advance, and [Sprite_tm](https://github.com/Spritetm/esp32c3-doom-bauble) put it on an ESP32-C3 inside a Christmas bauble. We took it from there to the C6 and this screen. The Game Boy player is [Peanut-GB](https://github.com/deltabeard/Peanut-GB). The menu, Brickfall, the NES player, the controller and the app are ours.
+Doom here is a chain of ports: [id Software](https://github.com/id-Software/DOOM) made it, [PrBoom](https://prboom.sourceforge.net/) improved it, [doomhack](https://github.com/doomhack/GBADoom) squeezed it into a Game Boy Advance, and [Sprite_tm](https://github.com/Spritetm/esp32c3-doom-bauble) put it on an ESP32-C3 inside a Christmas bauble. We took it from there to the C6 and this screen. The Game Boy player is [Peanut-GB](https://github.com/deltabeard/Peanut-GB). The menu, Brickfall, Sleigh Run, the NES player, the controller and the app are ours.
 
 Built by [Justin Tormey](https://github.com/justintormey) with Claude Code.
 

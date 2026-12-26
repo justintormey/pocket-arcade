@@ -2,7 +2,7 @@
 #pragma once
 #include "src/game.h"
 
-enum { G_MENU, G_DOOM, G_BRICKS, G_GB, G_COUNT };
+enum { G_MENU, G_DOOM, G_BRICKS, G_SLEIGH, G_GB, G_COUNT };
 extern const GameApi menuApi;
 void menuProgress(const char *what, int percent, Frame *out);    // the picture while a game is loading
 

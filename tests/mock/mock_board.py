@@ -15,7 +15,7 @@ import base64, hashlib, json, struct, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-GAMES = {"gmenu": "menu", "gdoom": "doom", "gbricks": "bricks", "ggb": "gb"}
+GAMES = {"gmenu": "menu", "gdoom": "doom", "gbricks": "bricks", "gsleigh": "sleigh", "ggb": "gb"}
 
 
 class Board:
@@ -48,12 +48,12 @@ class Board:
         if m in GAMES:
             g = GAMES[m]
             if g == "gb" and not s["rom"]: s["err"] = "There is no loaded game."
-            else: s.update(game=g, state="menu" if g == "menu" else "play", score=0, lines=0, err="")
+            else: s.update(game=g, state={"menu": "menu", "sleigh": "ready"}.get(g, "play"), score=0, lines=0, err="")
         elif m == "p" and s["state"] == "play": s["state"] = "pause"
         elif m[0] in "bm":
             down = int(m[1:], 16)
             new, self.held = down & ~self.held, down
-            if m[0] == "b" and new & 9 and s["state"] in ("pause", "over"): s["state"] = "play"
+            if m[0] == "b" and new & 9 and s["state"] in ("ready", "pause", "over"): s["state"] = "play"
         if m[0] != "t": self.push()
 
     def watch(self):

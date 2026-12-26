@@ -18,7 +18,7 @@ body{display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top
 b{display:flex;align-items:center;justify-content:center;background:#2b2b66;border:2px solid #6a6ab8;border-radius:14px;min-width:70px;min-height:48px;padding:0 10px}
 b.d{background:#e0413a;border-color:#fff}
 .v{flex:1;min-height:0;display:none;gap:14px;align-items:center;justify-content:space-around}
-.menu #menu,.doom #doom,.pad #pad{display:flex}#menu{flex-direction:column;justify-content:center}#menu b{width:min(90%,420px);height:64px;font-size:24px}
+.menu #menu,.doom #doom,.pad #pad{display:flex}#menu{flex-direction:column;justify-content:center}#menu b{width:min(90%,420px);height:min(64px,17vh);font-size:24px}
 .menu #games{visibility:hidden}
 .st,.pd{width:min(46vw,60vh);max-width:300px;aspect-ratio:1}
 .st{position:relative;border-radius:50%;background:#22224d;border:3px solid #6a6ab8}
@@ -28,7 +28,7 @@ b.d{background:#e0413a;border-color:#fff}
 .r .f{height:clamp(80px,26vh,140px);font-size:30px;background:#b3271b}.r .w{grid-column:1/3}
 @media(orientation:portrait){#doom,#pad{flex-direction:column-reverse}.st,.pd,.r{width:min(76vw,38vh)}}
 </style></head><body class=off><div class=row><b id=games data-g=menu>GAMES</b><div id=m>Connecting...</div></div>
-<div class=v id=menu><b data-g=doom>Doom</b><b data-g=bricks>Brickfall</b><b data-g=gb id=rom>No game loaded</b></div>
+<div class=v id=menu><b data-g=doom>Doom</b><b data-g=bricks>Brickfall</b><b data-g=sleigh>Sleigh Run</b><b data-g=gb id=rom>No game loaded</b></div>
 <div class=v id=doom><div class=st id=s><div id=k></div></div>
 <div class=r><b class="f w" data-k=2>FIRE</b><b data-k=1>OPEN</b><b data-k=9>GUN</b><b data-k=4>&#9664; STEP</b><b data-k=8>STEP &#9654;</b><b data-k=256>MENU</b><b data-k=512>MAP</b></div></div>
 <div class=v id=pad><div class=pd><i></i><b data-k=64>&#9650;</b><i></i><b data-k=32>&#9664;</b><i></i><b data-k=16>&#9654;</b><i></i><b data-k=128>&#9660;</b><i></i></div>
@@ -40,7 +40,7 @@ function send(f){var m=stick,gun=0;for(var i in held){m|=held[i];if(held[i]==9)g
 if(game=='doom'&&(m&9)==9&&!gun)m&=~8;m=(game=='doom'?'m':'b')+m.toString(16);if((f||m!=sent)&&out(m))sent=m}
 function show(s){if(s.game!=game){held={};stick=0;game=s.game}
 B.className=game=='menu'?'menu':game=='doom'?'doom':'pad';$('rom').textContent=s.rom||'No game loaded';
-$('m').textContent=s.err||(s.state=='load'?'Loading...':game=='bricks'?'Score '+s.score+'  Best '+s.best:game=='gb'?s.rom:game=='doom'?'Doom':'Pick a game')}
+$('m').textContent=s.err||(s.state=='load'?'Loading...':s.state=='ready'?'Press A to fly':game=='bricks'||game=='sleigh'?'Score '+s.score+'  Best '+s.best:game=='gb'?s.rom:game=='doom'?'Doom':'Pick a game')}
 function go(){if(document.hidden||w&&w.readyState<2)return;w=new WebSocket('ws://'+location.host+'/ws');
 w.onopen=function(){last=Date.now();out('?')};
 w.onmessage=function(e){last=Date.now();show(JSON.parse(e.data))};

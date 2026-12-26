@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 - 2026-12-26
+- New bonus game: Sleigh Run. One button flies Santa's sleigh between candy canes and collects presents. It has its own best score.
+- The iPhone app and the web page list it.
+- The README has moving pictures of the games.
+
 ## 0.2.3 - 2026-12-25
 - Board only: its Wi-Fi now offers itself as the router. Without one, an iPhone joined and got an address, but iOS called the network down and the app never got through.
 

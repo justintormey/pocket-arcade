@@ -43,6 +43,7 @@ struct PadView: View {
 
     private var wide: Bool { vertical == .compact }
     private var bricks: Bool { board.state.game == "bricks" }
+    private var sleigh: Bool { board.state.game == "sleigh" }
 
     @ViewBuilder private var topBar: some View {
         if wide {
@@ -82,8 +83,9 @@ struct PadView: View {
             if bricks {
                 HStack(spacing: wide ? 14 : 24) { number("Score", s.score); number("Best", s.best); number("Level", s.level); number("Rows", s.lines) }
             }
+            if sleigh { HStack(spacing: wide ? 14 : 24) { number("Score", s.score); number("Best", s.best) } }
             if let note { Text(note).font(.round(wide ? 15 : 20)).foregroundStyle(Color.sun).lineLimit(1).minimumScaleFactor(0.7).accessibilityIdentifier("note") }
-            else if !bricks { Text(title).font(.round(20)).lineLimit(1).minimumScaleFactor(0.6).accessibilityIdentifier("title") }
+            else if !bricks && !sleigh { Text(title).font(.round(20)).lineLimit(1).minimumScaleFactor(0.6).accessibilityIdentifier("title") }
         }
     }
 
@@ -106,6 +108,7 @@ struct PadView: View {
     private var note: String? {
         if !board.state.err.isEmpty { return board.state.err }
         switch board.state.state {
+        case "ready": return "Press A to fly"
         case "pause": return board.doom ? "Paused. Press Menu" : board.state.game == "gb" ? "Paused. Press Start" : "Paused. Press A"   // the same words as on the board
         case "over": return board.state.game == "gb" ? "This game stopped. Tap Games" : "Game over. Press A"
         case "load": return "Starting..."
