@@ -1,0 +1,8 @@
+- [x] 1. Brickfall with host tests
+- [x] 2. Menu, game switching, protocol, serial bridge
+- [x] 3. iPhone app: controller, menu, tilt, connection
+- [x] 4. Game Boy core, upload, saves
+- [x] 5. Loading from Files in the app
+- [x] 6. Whole system on the real board through the bridge
+- [x] 7. Review and fixes
+- [x] 8. Version 0.2.0, CHANGELOG, history.md, verify-before-done

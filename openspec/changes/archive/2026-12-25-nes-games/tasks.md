@@ -1,0 +1,6 @@
+- [x] 1. Two candidate cores, tested on the Mac
+- [x] 2. Speed test on the board: go or stop
+- [x] 3. Board: loading, menu and play
+- [x] 4. App: accept .nes files
+- [x] 5. Play a real game file on the board, review
+- [x] 6. Version, CHANGELOG, history.md, verify-before-done

@@ -1,0 +1,2 @@
+// Shared by everyone. Your own team id goes in Local.xcconfig, which git ignores.
+#include? "Local.xcconfig"

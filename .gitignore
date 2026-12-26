@@ -1,0 +1,28 @@
+# Builds
+/build/
+/build.log
+/ios/build/
+__pycache__/
+.DS_Store
+xcuserdata/
+
+# Made by "xcodegen" from ios/project.yml
+/ios/PocketArcade.xcodeproj/
+# Your own Apple team id: DEVELOPMENT_TEAM = XXXXXXXXXX
+/ios/Local.xcconfig
+
+# Games and game art never go in this repo. flash.sh gets the Doom files; the tests make their own games.
+*.wad
+*.gb
+*.gbc
+*.gba
+*.nes
+/gamedata/
+/doom/src/engine/gfx/stbar.h
+/nes/ported/bench/roms.h
+/upstream/
+
+# Working files
+/tests/shots/
+/.agents/
+/.claude/

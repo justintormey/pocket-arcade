@@ -1,0 +1,14 @@
+schema: spec-driven
+context: |
+  A toy: a Waveshare ESP32-C6-LCD-1.47 (no touch, no speaker, no PSRAM, 8 MB flash)
+  plays games; an iPhone is the controller over the board's own Wi-Fi. USB-C from the phone is power only.
+  Built with arduino-cli, not ESP-IDF. Installed from Xcode, no App Store.
+rules:
+  proposal:
+    - Keep it short. Bullets, not paragraphs.
+    - Tag each item [J] if the owner asked for it or [C] if Claude suggested it.
+    - Say what is out of scope.
+  specs:
+    - Every requirement has at least one WHEN/THEN scenario that a person or a test can check.
+  tasks:
+    - The last tasks are the SemVer bump, CHANGELOG, history.md and the verify-before-done check.

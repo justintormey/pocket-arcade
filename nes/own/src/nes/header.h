@@ -1,0 +1,33 @@
+// Is this an NES file we can play? Pure, so the board, the core and the tests share it.
+#pragma once
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+struct NesHeader { int mapper; uint32_t prg, chr; bool vertical, fourScreen; };   // sizes in bytes; the game data follows the 16 byte header
+
+inline NesHeader nesHeaderRead(const uint8_t *h) {
+  bool nes2 = (h[7] & 0x0C) == 8, junk = !nes2 && (h[12] | h[13] | h[14] | h[15]);   // old tools wrote their name over bytes 7 to 15
+  return {(junk ? 0 : h[7] & 0xF0) | h[6] >> 4 | (nes2 ? (h[8] & 15) << 8 : 0),
+          (h[4] | (nes2 ? (h[9] & 15) << 8 : 0)) * 16384u, (h[5] | (nes2 ? (h[9] >> 4) << 8 : 0)) * 8192u,
+          (h[6] & 1) != 0, (h[6] & 8) != 0};
+}
+
+// h: at least the first 16 bytes (fewer only if len is less); len: size of the whole file. title gets up to 16 letters and a 0; err only on false.
+inline bool nesHeaderOk(const uint8_t *h, uint32_t len, char *title, char *err, int errLen) {
+  auto no = [&](const char *why) { snprintf(err, errLen, "%s", why); return false; };
+  title[0] = 0;
+  if (!h || len < 16 || memcmp(h, "NES\x1a", 4)) return no("This is not an NES game file.");
+  if (len > 1048576) return no("This game is too big. The most is 1 MB.");
+  NesHeader n = nesHeaderRead(h);
+  if (h[7] & 3 && !(h[12] | h[13] | h[14] | h[15])) return no("This is an arcade version. Only home NES games work.");
+  if (h[6] & 4) return no("This file has extra data added at the front, so it can't be played.");
+  if (n.mapper > 4) {
+    snprintf(err, errLen, "This game uses cartridge type %d. Only types 0 to 4 work.", n.mapper);
+    return false;
+  }
+  if (!n.prg) return no("This file is damaged: it has no game in it.");
+  if (16 + n.prg + n.chr > len) return no("This file is cut short. Try getting it again.");
+  strcpy(title, "NES GAME");                         // NES files do not hold a name
+  return true;
+}
