@@ -8,16 +8,20 @@ u:FILE      send a game
 l           the board tests its own web server (from the menu)
 L           the same with whole uploads; replaces the loaded game
 log:N       print what the board says for N seconds
+The port: tools/port.py finds it among other boards; PORT=/dev/cu.x picks one by hand.
 Pad bits for b: 1 A  2 B  4 select  8 start  10 right  20 left  40 up  80 down
 Doom bits for m: 1 use  2 fire  4 step left  8 step right  10 up  20 down  40 left  80 right  100 menu  200 map"""
-import glob, os, select, struct, sys, termios, time, tty, zlib
+import os, select, struct, sys, termios, time, tty, zlib
 
 SECTOR = 4096
 
 
 class Board:
     def __init__(self, port=None):
-        self.fd = os.open(port or glob.glob("/dev/cu.usbmodem*")[0], os.O_RDWR | os.O_NOCTTY)
+        if not port:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import port as finder; port = finder.find(running=True)
+        self.fd = os.open(port, os.O_RDWR | os.O_NOCTTY)
         tty.setraw(self.fd); termios.tcflush(self.fd, termios.TCIOFLUSH)
         self.buf = b""
 

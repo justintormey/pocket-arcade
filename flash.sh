@@ -26,7 +26,8 @@ arduino-cli compile -b $FQBN --build-path "$BUILD" \
   --build-property "compiler.c.extra_flags=-O2 -w -fpermissive -DHAVE_CONFIG_H -DHAVE_UNISTD_H" \
   --build-property upload.maximum_size=2162688 "$SKETCH"
 [ "${1:-}" = build ] && exit
-PORT="$(ls /dev/cu.usbmodem* | head -1)"
+PORT="$(python3 tools/port.py)"   # the C6 among other boards on USB; PORT=/dev/cu.x picks one by hand
+echo "Board on $PORT"
 if [ "${1:-}" = wad ]; then
   "$(ls -d ~/Library/Arduino15/packages/esp32/tools/esptool_py/*/esptool | tail -1)" --chip esp32c6 -p "$PORT" -b 921600 \
     write-flash 0x230000 gamedata/doom1gba.wad

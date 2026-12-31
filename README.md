@@ -104,7 +104,7 @@ cd pocket-arcade
 ./flash.sh wad
 ```
 
-`wad` also downloads the Doom data and writes it to the board, which you only need once. After that, `./flash.sh` is enough, and `./flash.sh build` only compiles. It replaces whatever was on the board.
+`wad` also downloads the Doom data and writes it to the board, which you only need once. After that, `./flash.sh` is enough, and `./flash.sh build` only compiles. It replaces whatever was on the board. With other ESP32 boards plugged in, it finds the ESP32-C6 by itself; `PORT=/dev/cu.usbmodemXXXX ./flash.sh` picks one by hand.
 
 **3. Put the app on your iPhone**
 
